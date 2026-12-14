@@ -7,6 +7,7 @@
 //	poe-control-core read -sweep F < targets.json            reads the switches: their ports, PoE and the diagram
 //	poe-control-core do -sweep F -port P -action restart|off|on < target.json
 //	poe-control-core save -sweep F < target.json             writes the running configuration to startup
+//	poe-control-core version                                 the version, as plain text (also -version)
 //
 // targets.json is a list of {"host","mac","vendor"}; target.json is one. Logins are net-diagram's, kept in
 // Windows Credential Manager as net-diagram:<MAC>, so a switch logged into in either tool works in both.
@@ -29,11 +30,18 @@ import (
 	poecontrol "github.com/JaimeMaertz/poe-control/core"
 )
 
+// version is stamped at build time: go build -ldflags "-X main.version=v1.0.0". A plain build says dev.
+var version = "dev"
+
 func main() {
 	if len(os.Args) < 2 {
-		fail(errors.New("usage: poe-control-core init|scan|login|read|do|save [flags]"))
+		fail(errors.New("usage: poe-control-core init|scan|login|read|do|save|version [flags]"))
 	}
 	cmd := os.Args[1]
+	if cmd == "version" || cmd == "-version" || cmd == "--version" {
+		fmt.Println(version)
+		return
+	}
 	fs := flag.NewFlagSet(cmd, flag.ExitOnError)
 	pinger := fs.String("pinger", findPinger(), "pinger executable; its folder holds devices.json and oui.txt")
 	subnets := fs.String("subnets", "", "comma-separated subnets to scan")
@@ -54,7 +62,7 @@ func main() {
 		if subs == nil {
 			subs = []string{} // no IPv4 address yet: an empty list, not null
 		}
-		emit(map[string]any{"subnets": subs, "pinger": *pinger, "pinger_found": exists(*pinger),
+		emit(map[string]any{"version": version, "subnets": subs, "pinger": *pinger, "pinger_found": exists(*pinger),
 			"db": filepath.Join(dir, "devices.json")})
 	case "scan":
 		if !exists(*pinger) {

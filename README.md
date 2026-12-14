@@ -55,8 +55,10 @@ Publishing as one file:
 
 ```
 dotnet publish src/PoeControl.App -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish/win-x64
-cd core && go build -trimpath -o ../publish/win-x64/poe-control-core.exe ./cmd/poe-control-core
+cd core && go build -trimpath -ldflags "-s -w -X main.version=v1.0.0" -o ../publish/win-x64/poe-control-core.exe ./cmd/poe-control-core
 ```
+
+`poe-control-core version` prints the version stamped there (`dev` without it).
 
 ## Source layout
 
