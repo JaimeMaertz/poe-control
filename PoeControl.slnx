@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PoeControl.App/PoeControl.App.csproj" />
+    <Project Path="src/PoeControl.Core/PoeControl.Core.csproj" />
+    <Project Path="src/PoeControl.Tests/PoeControl.Tests.csproj" />
+  </Folder>
+</Solution>

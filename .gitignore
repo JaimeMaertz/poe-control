@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+publish/
+*.user
+
+# Screenshots and scratch
+tmp/
+
+# Editor and OS clutter
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Built binaries
+*.exe
+/core/poe-control-core

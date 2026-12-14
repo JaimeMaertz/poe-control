@@ -1,0 +1,217 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:PoeControl.App"
+        x:Class="PoeControl.App.MainWindow"
+        Title="poe-control"
+        Width="1280" Height="800" MinWidth="980" MinHeight="560"
+        Background="{DynamicResource PageBrush}"
+        WindowStartupLocation="CenterScreen">
+
+  <DockPanel>
+    <!-- top bar -->
+    <Border DockPanel.Dock="Top" Background="{DynamicResource HeaderBrush}" Padding="20,12">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <Ellipse Width="12" Height="12" Fill="{StaticResource UpBrush}" />
+          <TextBlock Text="poe-control" FontSize="18" FontWeight="SemiBold" Foreground="White" />
+          <TextBlock Text="restart PoE devices, and switch their power off and on"
+                     Foreground="#9CA3AF" FontSize="12" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <StackPanel VerticalAlignment="Center" Spacing="4" Width="320">
+            <TextBlock x:Name="Status" Foreground="#E5E7EB" FontSize="12" TextAlignment="Right" TextTrimming="CharacterEllipsis" />
+            <ProgressBar x:Name="Busy" Height="4" MinHeight="4" IsIndeterminate="True" IsVisible="False" />
+          </StackPanel>
+          <Button x:Name="ScanButton" Classes="onheader" Content="Scan" MinWidth="88" HorizontalContentAlignment="Center"
+                  ToolTip.Tip="Find the switches on the ticked subnets (pinger)" />
+          <Button x:Name="ReadButton" Classes="accent" Content="Read switches" MinWidth="120" HorizontalContentAlignment="Center"
+                  ToolTip.Tip="Log in to the ticked switches and read every port's PoE" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid ColumnDefinitions="290,*" Margin="16" ColumnSpacing="16">
+
+      <!-- left: subnets, switches found, switches read -->
+      <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16">
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="h2" Text="Subnets to scan" Margin="0" />
+              <ItemsControl x:Name="SubnetList">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="local:SubnetRow">
+                    <CheckBox IsChecked="{Binding Enabled}">
+                      <TextBlock Classes="mono" Text="{Binding Text}" />
+                    </CheckBox>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                <TextBox x:Name="NewSubnet" PlaceholderText="172.22.0.0/24" FontFamily="Cascadia Mono, Consolas, DejaVu Sans Mono, monospace" />
+                <Button Grid.Column="1" x:Name="AddSubnetButton" Content="Add" />
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="h2" Text="Switches" Margin="0" />
+              <TextBlock x:Name="NoSwitches" Classes="mute" TextWrapping="Wrap" Text="Scan to find the switches." />
+              <ItemsControl x:Name="FoundList">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="local:FoundRow">
+                    <StackPanel Margin="0,0,0,8">
+                      <CheckBox IsChecked="{Binding Selected}" IsEnabled="{Binding Readable}">
+                        <StackPanel>
+                          <TextBlock Classes="mono" Text="{Binding Ip}" />
+                          <TextBlock Classes="mute" Text="{Binding Title}" />
+                        </StackPanel>
+                      </CheckBox>
+                      <StackPanel Orientation="Horizontal" Spacing="8" Margin="28,0,0,0">
+                        <TextBlock Classes="mute" Text="{Binding LoginText}" VerticalAlignment="Center" />
+                        <Button Classes="link" Content="{Binding LoginButton}" Tag="{Binding}" IsVisible="{Binding Readable}" Click="Login_Click" />
+                      </StackPanel>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" x:Name="ReadCard" IsVisible="False">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="h2" Text="Read" Margin="0" />
+              <ItemsControl x:Name="CardList">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="local:SwitchCard">
+                    <StackPanel Spacing="4" Margin="0,0,0,10">
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                      <TextBlock Classes="mute" Text="{Binding Detail}" TextWrapping="Wrap" />
+                      <TextBlock Foreground="{StaticResource DownBrush}" FontSize="12" Text="{Binding Error}" TextWrapping="Wrap" IsVisible="{Binding HasError}" />
+                      <TextBlock Classes="warn" Text="{Binding UnsavedText}" TextWrapping="Wrap" IsVisible="{Binding HasUnsaved}" />
+                      <Button Classes="act" Content="Save to startup" Tag="{Binding}" IsVisible="{Binding CanSave}" Click="Save_Click"
+                              ToolTip.Tip="Write the running configuration to startup, so the switch keeps these settings after a restart" />
+                      <TextBlock Classes="mute" Text="All PoE settings saved" IsVisible="{Binding ShowSaved}" />
+                      <TextBlock Classes="mute" Text="Saved or not: unknown (the configurations weren't read)" TextWrapping="Wrap" IsVisible="{Binding UnknownSaved}" />
+                      <TextBlock Classes="mute" FontStyle="Italic" Text="{Binding MeasuredNote}" TextWrapping="Wrap" IsVisible="{Binding HasMeasuredNote}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" Padding="0">
+            <StackPanel>
+              <TextBlock Classes="h2" Text="Activity" Margin="14,14,14,0" />
+              <TextBlock x:Name="NoActivity" Classes="mute" Margin="14,0,14,14" Text="Each restart, off, on and save shows here." TextWrapping="Wrap" />
+              <ListBox x:Name="ActivityList" Classes="events" Background="Transparent" MaxHeight="320">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="local:ActivityLine">
+                    <StackPanel Margin="14,4">
+                      <TextBlock Classes="mute" Text="{Binding Time}" />
+                      <TextBlock Text="{Binding Text}" Foreground="{Binding Color}" TextWrapping="Wrap" FontSize="12" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="h2" Text="pinger" Margin="0" />
+              <TextBlock x:Name="PingerPath" Classes="mono" TextWrapping="Wrap" />
+              <TextBlock Classes="mute" TextWrapping="Wrap"
+                         Text="Device names come from the devices.json beside this pinger. Switch logins are net-diagram's, shared with it." />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- middle: devices and diagram -->
+      <TabControl Grid.Column="1" x:Name="Tabs" Padding="0">
+        <TabItem Header="Devices">
+          <Grid RowDefinitions="Auto,*" RowSpacing="12" Margin="0,8,0,0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <TextBox x:Name="SearchBox" PlaceholderText="Search device name, IP, MAC, maker, port or switch" />
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                <ToggleButton x:Name="FilterPoe" Content="PoE ports" IsChecked="True" />
+                <ToggleButton x:Name="FilterPowered" Content="Drawing power" />
+                <ToggleButton x:Name="FilterAll" Content="All" />
+              </StackPanel>
+            </Grid>
+            <Border Grid.Row="1" Classes="card" Padding="0">
+              <DockPanel>
+                <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource CardLineBrush}" BorderThickness="0,0,0,1" Padding="14,10">
+                  <Grid ColumnDefinitions="14,130,56,*,104,56,44,96,206" ColumnSpacing="8">
+                    <TextBlock Grid.Column="1" Classes="mute" FontWeight="SemiBold" Text="Switch" />
+                    <TextBlock Grid.Column="2" Classes="mute" FontWeight="SemiBold" Text="Port" />
+                    <TextBlock Grid.Column="3" Classes="mute" FontWeight="SemiBold" Text="Device" />
+                    <TextBlock Grid.Column="4" Classes="mute" FontWeight="SemiBold" Text="IP" />
+                    <TextBlock Grid.Column="5" Classes="mute" FontWeight="SemiBold" Text="Power" />
+                    <TextBlock Grid.Column="6" Classes="mute" FontWeight="SemiBold" Text="Class" />
+                    <TextBlock Grid.Column="7" Classes="mute" FontWeight="SemiBold" Text="PoE" />
+                  </Grid>
+                </Border>
+                <Grid>
+                  <TextBlock x:Name="NoRows" Classes="mute" Margin="14" TextWrapping="Wrap"
+                             Text="Scan, tick the switches, then Read switches." />
+                  <ListBox x:Name="RowList" Classes="devices" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                      <DataTemplate x:DataType="local:PortView">
+                        <Border BorderBrush="{DynamicResource CardLineBrush}" BorderThickness="0,0,0,1" Padding="14,8">
+                          <Grid ColumnDefinitions="14,130,56,*,104,56,44,96,206" ColumnSpacing="8">
+                            <Ellipse Width="10" Height="10" Fill="{Binding Dot}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{Binding Switch}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding Port}" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                              <TextBlock Text="{Binding Devices}" TextTrimming="CharacterEllipsis" />
+                              <TextBlock Classes="warn" Text="{Binding Notes}" TextWrapping="Wrap" IsVisible="{Binding HasNotes}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="4" Classes="mono" Text="{Binding Ips}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="5" Text="{Binding Power}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="6" Text="{Binding Class}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="7" Text="{Binding Status}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="8" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right"
+                                        ToolTip.Tip="{Binding Why}">
+                              <Button Classes="act danger" Content="Restart" Tag="{Binding}" IsEnabled="{Binding CanOff}" Click="Restart_Click" />
+                              <Button Classes="act danger" Content="Off" Tag="{Binding}" IsEnabled="{Binding CanOff}" Click="Off_Click" />
+                              <Button Classes="act good" Content="On" Tag="{Binding}" IsEnabled="{Binding CanOn}" Click="On_Click" />
+                            </StackPanel>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ListBox.ItemTemplate>
+                  </ListBox>
+                </Grid>
+              </DockPanel>
+            </Border>
+          </Grid>
+        </TabItem>
+        <TabItem Header="Diagram">
+          <Grid RowDefinitions="Auto,*" RowSpacing="8" Margin="0,8,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Classes="mute" VerticalAlignment="Center" Text="Ctrl + mouse wheel to zoom · drag to move" />
+              <TextBlock x:Name="ZoomText" Classes="mono" VerticalAlignment="Center" Text="100%" />
+              <Button x:Name="ZoomReset" Classes="link" Content="Reset" VerticalAlignment="Center" />
+            </StackPanel>
+            <Border Grid.Row="1" Classes="card" Padding="8" Background="White">
+              <Grid>
+                <TextBlock x:Name="NoDiagram" Classes="mute" Margin="6" Text="Read the switches to draw them." Foreground="#6B7280" />
+                <ScrollViewer x:Name="DiagramScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                              Background="Transparent" Cursor="Hand">
+                  <LayoutTransformControl x:Name="DiagramZoom" HorizontalAlignment="Left" VerticalAlignment="Top">
+                    <Image x:Name="Diagram" Stretch="None" />
+                  </LayoutTransformControl>
+                </ScrollViewer>
+              </Grid>
+            </Border>
+          </Grid>
+        </TabItem>
+      </TabControl>
+
+    </Grid>
+  </DockPanel>
+</Window>

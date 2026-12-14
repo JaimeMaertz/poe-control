@@ -1,0 +1,379 @@
+{
+  "switches": [
+    {
+      "host": "172.22.0.4",
+      "mac": "28:94:01:AF:35:BA",
+      "vendor": "Netgear",
+      "title": "M4250-10G2F-PoE+",
+      "model": "M4250-10G2F-PoE+",
+      "firmware": "13.0.6.8",
+      "unsaved_known": true,
+      "measured": true
+    },
+    {
+      "host": "172.22.0.157",
+      "mac": "28:94:01:BD:77:56",
+      "vendor": "Netgear",
+      "title": "M4250-26G4F-PoE+",
+      "model": "M4250-26G4F-PoE+",
+      "firmware": "13.0.5.20",
+      "unsaved_known": true,
+      "measured": true
+    }
+  ],
+  "rows": [
+    {
+      "switch": "172.22.0.4",
+      "switch_title": "M4250-10G2F-PoE+",
+      "port": "0/1",
+      "up": true,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0,
+      "uplink": "M4250-26G4F-PoE+"
+    },
+    {
+      "switch": "172.22.0.4",
+      "switch_title": "M4250-10G2F-PoE+",
+      "port": "0/2",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.4",
+      "switch_title": "M4250-10G2F-PoE+",
+      "port": "0/3",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.4",
+      "switch_title": "M4250-10G2F-PoE+",
+      "port": "0/4",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.4",
+      "switch_title": "M4250-10G2F-PoE+",
+      "port": "0/5",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.4",
+      "switch_title": "M4250-10G2F-PoE+",
+      "port": "0/6",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.4",
+      "switch_title": "M4250-10G2F-PoE+",
+      "port": "0/7",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.4",
+      "switch_title": "M4250-10G2F-PoE+",
+      "port": "0/8",
+      "up": true,
+      "poe": true,
+      "status": "Delivering Power",
+      "mw": 4900,
+      "devices": [
+        {
+          "name": "Extron 9D:41:57",
+          "mac": "00:05:A6:9D:41:57",
+          "model": "TLP Pro 525M",
+          "manufacturer": "Extron Electronics"
+        }
+      ]
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/1",
+      "up": true,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0,
+      "devices": [
+        {
+          "name": "TesiraServer01234567",
+          "ip": "172.22.0.159",
+          "mac": "78:45:01:90:3A:64",
+          "manufacturer": "Biamp Systems"
+        }
+      ]
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/2",
+      "up": true,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0,
+      "devices": [
+        {
+          "name": "Biamp 8F:B7:BC",
+          "mac": "78:45:01:8F:B7:BC",
+          "manufacturer": "Biamp Systems"
+        },
+        {
+          "name": "TesiraServer01234567",
+          "ip": "172.22.0.160",
+          "mac": "78:45:01:90:3A:66",
+          "manufacturer": "Biamp Systems"
+        }
+      ]
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/3",
+      "up": true,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0,
+      "devices": [
+        {
+          "name": "Audinate 74:CA:10",
+          "ip": "172.22.0.156",
+          "mac": "00:1D:C1:74:CA:10",
+          "manufacturer": "Audinate Pty L"
+        }
+      ]
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/4",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/5",
+      "up": true,
+      "poe": true,
+      "status": "Delivering Power",
+      "mw": 1700,
+      "devices": [
+        {
+          "name": "TesiraVoltera01234568",
+          "ip": "172.22.0.158",
+          "mac": "78:45:01:90:29:20",
+          "manufacturer": "Biamp Systems"
+        }
+      ]
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/6",
+      "up": true,
+      "poe": true,
+      "status": "Delivering Power",
+      "mw": 4300,
+      "devices": [
+        {
+          "name": "Sennheiser A1:6D:0C",
+          "ip": "172.22.0.161",
+          "mac": "00:1B:66:A1:6D:0C",
+          "manufacturer": "Sennheiser electronic GmbH \u0026 Co. KG"
+        }
+      ]
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/7",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/8",
+      "up": true,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/9",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/10",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/11",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/12",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/13",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/14",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/15",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/16",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/17",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/18",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/19",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/20",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/21",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/22",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/23",
+      "up": true,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0,
+      "devices": [
+        {
+          "name": "Your Computer",
+          "ip": "172.22.0.248",
+          "mac": "7C:CF:0F:78:FD:37",
+          "model": "LAPTOP",
+          "manufacturer": "LCFC(Hefei) Electronics Technology co., ltd"
+        }
+      ],
+      "self": true
+    },
+    {
+      "switch": "172.22.0.157",
+      "switch_title": "M4250-26G4F-PoE+",
+      "port": "0/24",
+      "up": false,
+      "poe": true,
+      "status": "Searching",
+      "mw": 0
+    }
+  ],
+  "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"1398\" height=\"702\" viewBox=\"0 0 1398 702\" font-family=\"Segoe UI, Arial, sans-serif\"\u003e\n\u003cstyle\u003e\n.switch{fill:#1f2937;stroke:#111827}\n.swname{fill:#fff;font-size:14px;font-weight:600}\n.swsub{font-size:10px;fill:#d1d5db}\n.small{font-size:10px;fill:#4b5563}\n.port{stroke:#111827;stroke-width:1}\n.up{fill:#22c55e}.down{fill:#6b7280}\n.link{stroke:#f59e0b;stroke-width:2.5}\n.pnum{font-size:9px;fill:#000;text-anchor:middle}\n.wire{fill:none;stroke:#2563eb;stroke-width:1.5}\n.trunk{fill:none;stroke:#f59e0b;stroke-width:3}\n.dev{fill:#fff;stroke:#374151}\n.likely{stroke-dasharray:5 3}\n.virtual{fill:#f3f4f6;stroke-dasharray:2 2}\n.self{fill:#dbeafe;stroke:#2563eb;stroke-width:1.5}\n.beyond{fill:#fef3c7}\n.ap{fill:#ecfdf5;stroke:#059669;stroke-width:1.5}\n.via{fill:none;stroke:#059669;stroke-width:1}\n.gw{fill:#f5f3ff;stroke:#7c3aed;stroke-width:2}\n.gwnote{font-size:9px;font-weight:600;fill:#6d28d9}\n.quiet{fill:#f9fafb;stroke-dasharray:4 3}\n.unread{fill:#fef3c7;stroke:#b45309}\n.dname{font-size:12px;font-weight:600;fill:#111827}\n.mono{font-family:Consolas, monospace;font-size:10px;fill:#111827}\n.note{font-size:9px;fill:#b45309}\n\u003c/style\u003e\n\u003crect width=\"100%\" height=\"100%\" fill=\"#f9fafb\"/\u003e\n\u003crect x=\"38\" y=\"30\" width=\"352\" height=\"64\" rx=\"6\" class=\"switch\"/\u003e\n\u003ctext x=\"48\" y=\"48\" class=\"swname\"\u003eM4250-10G2F-PoE+\u003c/text\u003e\n\u003ctext x=\"48\" y=\"62\" class=\"swsub\"\u003eNetgear M4250-10G2F-PoE+ · 172.22.0.4 · fw 13.0.6.8\u003c/text\u003e\n\u003crect x=\"58\" y=\"72\" width=\"18\" height=\"18\" class=\"port up link\"\u003e\u003ctitle\u003e0/1 · up 1000 Full\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"67\" y=\"84\" class=\"pnum\"\u003e1\u003c/text\u003e\n\u003crect x=\"84\" y=\"72\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/2 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"93\" y=\"84\" class=\"pnum\"\u003e2\u003c/text\u003e\n\u003crect x=\"110\" y=\"72\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/3 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"119\" y=\"84\" class=\"pnum\"\u003e3\u003c/text\u003e\n\u003crect x=\"136\" y=\"72\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/4 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"145\" y=\"84\" class=\"pnum\"\u003e4\u003c/text\u003e\n\u003crect x=\"162\" y=\"72\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/5 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"171\" y=\"84\" class=\"pnum\"\u003e5\u003c/text\u003e\n\u003crect x=\"188\" y=\"72\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/6 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"197\" y=\"84\" class=\"pnum\"\u003e6\u003c/text\u003e\n\u003crect x=\"214\" y=\"72\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/7 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"223\" y=\"84\" class=\"pnum\"\u003e7\u003c/text\u003e\n\u003crect x=\"240\" y=\"72\" width=\"18\" height=\"18\" class=\"port up\"\u003e\u003ctitle\u003e0/8 VID:1,Default,Video with Dante audio · up 1000 Full · PoE 4.9 W\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"249\" y=\"84\" class=\"pnum\"\u003e8\u003c/text\u003e\n\u003crect x=\"266\" y=\"72\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/9 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"275\" y=\"84\" class=\"pnum\"\u003e9\u003c/text\u003e\n\u003crect x=\"292\" y=\"72\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/10 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"301\" y=\"84\" class=\"pnum\"\u003e10\u003c/text\u003e\n\u003crect x=\"318\" y=\"72\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/11 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"327\" y=\"84\" class=\"pnum\"\u003e11\u003c/text\u003e\n\u003crect x=\"344\" y=\"72\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/12 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"353\" y=\"84\" class=\"pnum\"\u003e12\u003c/text\u003e\n\u003cpolyline points=\"249,94 249,108 133,108 133,128\" class=\"wire\"/\u003e\n\u003crect x=\"45\" y=\"128\" width=\"176\" height=\"52\" rx=\"4\" class=\"dev\"/\u003e\n\u003ctext x=\"51\" y=\"143\" class=\"dname\"\u003eExtron 9D:41:57\u003c/text\u003e\n\u003ctext x=\"51\" y=\"157\" class=\"small\"\u003eTLP Pro 525M\u003c/text\u003e\n\u003ctext x=\"51\" y=\"171\" class=\"mono\"\u003e00:05:A6:9D:41:57\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"133\" y=\"192\" class=\"small\" text-anchor=\"middle\"\u003e0/8 · PoE 4.9 W\u003c/text\u003e\n\u003crect x=\"38\" y=\"276\" width=\"1330\" height=\"64\" rx=\"6\" class=\"switch\"/\u003e\n\u003ctext x=\"48\" y=\"294\" class=\"swname\"\u003eM4250-26G4F-PoE+\u003c/text\u003e\n\u003ctext x=\"48\" y=\"308\" class=\"swsub\"\u003eNetgear M4250-26G4F-PoE+ · 172.22.0.157 · fw 13.0.5.20\u003c/text\u003e\n\u003crect x=\"58\" y=\"318\" width=\"18\" height=\"18\" class=\"port up\"\u003e\u003ctitle\u003e0/1 VID:1,Default,Video with Dante audio · up 1000 Full\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"67\" y=\"330\" class=\"pnum\"\u003e1\u003c/text\u003e\n\u003crect x=\"84\" y=\"318\" width=\"18\" height=\"18\" class=\"port up\"\u003e\u003ctitle\u003e0/2 VID:1,Default,Video with Dante audio · up 1000 Full\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"93\" y=\"330\" class=\"pnum\"\u003e2\u003c/text\u003e\n\u003crect x=\"110\" y=\"318\" width=\"18\" height=\"18\" class=\"port up\"\u003e\u003ctitle\u003e0/3 VID:1,Default,Video with Dante audio · up 1000 Full\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"119\" y=\"330\" class=\"pnum\"\u003e3\u003c/text\u003e\n\u003crect x=\"136\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/4 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"145\" y=\"330\" class=\"pnum\"\u003e4\u003c/text\u003e\n\u003crect x=\"162\" y=\"318\" width=\"18\" height=\"18\" class=\"port up\"\u003e\u003ctitle\u003e0/5 VID:1,Default,Video with Dante audio · up 1000 Full · PoE 1.7 W\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"171\" y=\"330\" class=\"pnum\"\u003e5\u003c/text\u003e\n\u003crect x=\"188\" y=\"318\" width=\"18\" height=\"18\" class=\"port up\"\u003e\u003ctitle\u003e0/6 VID:1,Default,Video with Dante audio · up 100 Full · PoE 4.3 W\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"197\" y=\"330\" class=\"pnum\"\u003e6\u003c/text\u003e\n\u003crect x=\"214\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/7 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"223\" y=\"330\" class=\"pnum\"\u003e7\u003c/text\u003e\n\u003crect x=\"240\" y=\"318\" width=\"18\" height=\"18\" class=\"port up\"\u003e\u003ctitle\u003e0/8 VID:1,Default,Video with Dante audio · up 1000 Full\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"249\" y=\"330\" class=\"pnum\"\u003e8\u003c/text\u003e\n\u003crect x=\"266\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/9 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"275\" y=\"330\" class=\"pnum\"\u003e9\u003c/text\u003e\n\u003crect x=\"292\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/10 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"301\" y=\"330\" class=\"pnum\"\u003e10\u003c/text\u003e\n\u003crect x=\"318\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/11 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"327\" y=\"330\" class=\"pnum\"\u003e11\u003c/text\u003e\n\u003crect x=\"344\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/12 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"353\" y=\"330\" class=\"pnum\"\u003e12\u003c/text\u003e\n\u003crect x=\"370\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/13 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"379\" y=\"330\" class=\"pnum\"\u003e13\u003c/text\u003e\n\u003crect x=\"396\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/14 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"405\" y=\"330\" class=\"pnum\"\u003e14\u003c/text\u003e\n\u003crect x=\"422\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/15 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"431\" y=\"330\" class=\"pnum\"\u003e15\u003c/text\u003e\n\u003crect x=\"448\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/16 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"457\" y=\"330\" class=\"pnum\"\u003e16\u003c/text\u003e\n\u003crect x=\"474\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/17 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"483\" y=\"330\" class=\"pnum\"\u003e17\u003c/text\u003e\n\u003crect x=\"500\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/18 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"509\" y=\"330\" class=\"pnum\"\u003e18\u003c/text\u003e\n\u003crect x=\"526\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/19 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"535\" y=\"330\" class=\"pnum\"\u003e19\u003c/text\u003e\n\u003crect x=\"552\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/20 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"561\" y=\"330\" class=\"pnum\"\u003e20\u003c/text\u003e\n\u003crect x=\"578\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/21 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"587\" y=\"330\" class=\"pnum\"\u003e21\u003c/text\u003e\n\u003crect x=\"604\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/22 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"613\" y=\"330\" class=\"pnum\"\u003e22\u003c/text\u003e\n\u003crect x=\"630\" y=\"318\" width=\"18\" height=\"18\" class=\"port up\"\u003e\u003ctitle\u003e0/23 VID:1,Default,Video with Dante audio · up 1000 Full\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"639\" y=\"330\" class=\"pnum\"\u003e23\u003c/text\u003e\n\u003crect x=\"656\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/24 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"665\" y=\"330\" class=\"pnum\"\u003e24\u003c/text\u003e\n\u003crect x=\"682\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/25 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"691\" y=\"330\" class=\"pnum\"\u003e25\u003c/text\u003e\n\u003crect x=\"708\" y=\"318\" width=\"18\" height=\"18\" class=\"port up link\"\u003e\u003ctitle\u003e0/26 · up 1000 Full\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"717\" y=\"330\" class=\"pnum\"\u003e26\u003c/text\u003e\n\u003crect x=\"734\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/27 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"743\" y=\"330\" class=\"pnum\"\u003e27\u003c/text\u003e\n\u003crect x=\"760\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/28 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"769\" y=\"330\" class=\"pnum\"\u003e28\u003c/text\u003e\n\u003crect x=\"786\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/29 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"795\" y=\"330\" class=\"pnum\"\u003e29\u003c/text\u003e\n\u003crect x=\"812\" y=\"318\" width=\"18\" height=\"18\" class=\"port down\"\u003e\u003ctitle\u003e0/30 VID:1,Default,Video with Dante audio · down\u003c/title\u003e\u003c/rect\u003e\n\u003ctext x=\"821\" y=\"330\" class=\"pnum\"\u003e30\u003c/text\u003e\n\u003cpolyline points=\"67,340 67,402 133,402 133,422\" class=\"wire\"/\u003e\n\u003crect x=\"45\" y=\"422\" width=\"176\" height=\"66\" rx=\"4\" class=\"dev\"/\u003e\n\u003ctext x=\"51\" y=\"437\" class=\"dname\"\u003eTesiraServer01234567\u003c/text\u003e\n\u003ctext x=\"51\" y=\"451\" class=\"small\"\u003eBiamp Systems\u003c/text\u003e\n\u003ctext x=\"51\" y=\"465\" class=\"mono\"\u003e78:45:01:90:3A:64\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"51\" y=\"479\" class=\"mono\"\u003e  172.22.0.159\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"133\" y=\"500\" class=\"small\" text-anchor=\"middle\"\u003e0/1\u003c/text\u003e\n\u003cpolyline points=\"93,340 93,394 323,394 323,422\" class=\"wire\"/\u003e\n\u003crect x=\"235\" y=\"422\" width=\"176\" height=\"80\" rx=\"4\" class=\"dev\"/\u003e\n\u003ctext x=\"241\" y=\"437\" class=\"dname\"\u003eBiamp 8F:B7:BC\u003c/text\u003e\n\u003ctext x=\"241\" y=\"451\" class=\"small\"\u003eBiamp Systems\u003c/text\u003e\n\u003ctext x=\"241\" y=\"465\" class=\"mono\"\u003e78:45:01:8F:B7:BC\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"241\" y=\"479\" class=\"note\"\u003e2 devices on this port: an unmanaged\u003c/text\u003e\n\u003ctext x=\"241\" y=\"493\" class=\"note\"\u003eswitch, or one device not yet known to …\u003c/text\u003e\n\u003crect x=\"235\" y=\"512\" width=\"176\" height=\"94\" rx=\"4\" class=\"dev\"/\u003e\n\u003ctext x=\"241\" y=\"527\" class=\"dname\"\u003eTesiraServer01234567\u003c/text\u003e\n\u003ctext x=\"241\" y=\"541\" class=\"small\"\u003eBiamp Systems\u003c/text\u003e\n\u003ctext x=\"241\" y=\"555\" class=\"mono\"\u003e78:45:01:90:3A:66\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"241\" y=\"569\" class=\"mono\"\u003e  172.22.0.160\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"241\" y=\"583\" class=\"note\"\u003e2 devices on this port: an unmanaged\u003c/text\u003e\n\u003ctext x=\"241\" y=\"597\" class=\"note\"\u003eswitch, or one device not yet known to …\u003c/text\u003e\n\u003ctext x=\"323\" y=\"618\" class=\"small\" text-anchor=\"middle\"\u003e0/2\u003c/text\u003e\n\u003cpolyline points=\"119,340 119,386 513,386 513,422\" class=\"wire\"/\u003e\n\u003crect x=\"425\" y=\"422\" width=\"176\" height=\"66\" rx=\"4\" class=\"dev\"/\u003e\n\u003ctext x=\"431\" y=\"437\" class=\"dname\"\u003eAudinate 74:CA:10\u003c/text\u003e\n\u003ctext x=\"431\" y=\"451\" class=\"small\"\u003eAudinate Pty L\u003c/text\u003e\n\u003ctext x=\"431\" y=\"465\" class=\"mono\"\u003e00:1D:C1:74:CA:10\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"431\" y=\"479\" class=\"mono\"\u003e  172.22.0.156\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"513\" y=\"500\" class=\"small\" text-anchor=\"middle\"\u003e0/3\u003c/text\u003e\n\u003cpolyline points=\"171,340 171,378 703,378 703,422\" class=\"wire\"/\u003e\n\u003crect x=\"615\" y=\"422\" width=\"176\" height=\"66\" rx=\"4\" class=\"dev\"/\u003e\n\u003ctext x=\"621\" y=\"437\" class=\"dname\"\u003eTesiraVoltera01234568\u003c/text\u003e\n\u003ctext x=\"621\" y=\"451\" class=\"small\"\u003eBiamp Systems\u003c/text\u003e\n\u003ctext x=\"621\" y=\"465\" class=\"mono\"\u003e78:45:01:90:29:20\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"621\" y=\"479\" class=\"mono\"\u003e  172.22.0.158\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"703\" y=\"500\" class=\"small\" text-anchor=\"middle\"\u003e0/5 · PoE 1.7 W\u003c/text\u003e\n\u003cpolyline points=\"197,340 197,370 893,370 893,422\" class=\"wire\"/\u003e\n\u003crect x=\"805\" y=\"422\" width=\"176\" height=\"66\" rx=\"4\" class=\"dev\"/\u003e\n\u003ctext x=\"811\" y=\"437\" class=\"dname\"\u003eSennheiser A1:6D:0C\u003c/text\u003e\n\u003ctext x=\"811\" y=\"451\" class=\"small\"\u003eSennheiser electronic GmbH \u0026amp; Co. …\u003c/text\u003e\n\u003ctext x=\"811\" y=\"465\" class=\"mono\"\u003e00:1B:66:A1:6D:0C\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"811\" y=\"479\" class=\"mono\"\u003e  172.22.0.161\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"893\" y=\"500\" class=\"small\" text-anchor=\"middle\"\u003e0/6 · PoE 4.3 W\u003c/text\u003e\n\u003cpolyline points=\"249,340 249,362 1083,362 1083,422\" class=\"wire\"/\u003e\n\u003crect x=\"995\" y=\"422\" width=\"176\" height=\"34\" rx=\"4\" class=\"dev quiet\"/\u003e\n\u003ctext x=\"1001\" y=\"436\" class=\"small\"\u003elink up, nothing learned\u003c/text\u003e\n\u003ctext x=\"1001\" y=\"449\" class=\"small\"\u003e(quiet, or just restarted)\u003c/text\u003e\n\u003ctext x=\"1083\" y=\"468\" class=\"small\" text-anchor=\"middle\"\u003e0/8\u003c/text\u003e\n\u003cpolyline points=\"639,340 639,354 1273,354 1273,422\" class=\"wire\"/\u003e\n\u003crect x=\"1185\" y=\"422\" width=\"176\" height=\"66\" rx=\"4\" class=\"dev self\"/\u003e\n\u003ctext x=\"1191\" y=\"437\" class=\"dname\"\u003eYour Computer\u003c/text\u003e\n\u003ctext x=\"1191\" y=\"451\" class=\"small\"\u003eLAPTOP\u003c/text\u003e\n\u003ctext x=\"1191\" y=\"465\" class=\"mono\"\u003e7C:CF:0F:78:FD:37\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"1191\" y=\"479\" class=\"mono\"\u003e  172.22.0.248\u003ctitle\u003e\u003c/title\u003e\u003c/text\u003e\n\u003ctext x=\"1273\" y=\"500\" class=\"small\" text-anchor=\"middle\"\u003e0/23\u003c/text\u003e\n\u003cpolyline points=\"67,94 67,108 12,108 12,262 717,262 717,276\" class=\"trunk\"/\u003e\n\u003ctext x=\"711\" y=\"258\" class=\"small\" text-anchor=\"end\"\u003e0/1 ↔ 0/26\u003c/text\u003e\n\u003c/svg\u003e\n"
+}
