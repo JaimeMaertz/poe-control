@@ -47,6 +47,7 @@ type Family struct {
 	// is moved before the prompt, so the output still ends with it.
 	Console   *regexp.Regexp
 	More      *regexp.Regexp // the pager, if paging is still on (answered with a space)
+	Known     *regexp.Regexp // a line a configuration command may answer that is harmless (reply.go)
 	Error     *regexp.Regexp // a line that means the command was refused
 	PagingOff string         // sent once after login
 	Optional  []string       // sent after PagingOff where the switch has them; a refusal is ignored
@@ -78,6 +79,7 @@ var (
 		// use by interface VLAN 1." (a second address on one subnet), "Password cannot repeat current",
 		// "Password rejected - Cannot contain the username as part of the password".
 		Error:     regexp.MustCompile(`^\s*(%\s|%[A-Z0-9_]+-[FACE]-|Duplicate IP subnet\b|Password cannot repeat current|Password rejected\b)`),
+		Known:     ciscoKnown,
 		PagingOff: "terminal datadump",
 		// Long lines echo whole instead of scrolling sideways at 77 characters ("$ping vlan 1 static ...",
 		// a Catalyst 1200); 0 is no limit (CLI guide p. 1523).
@@ -104,6 +106,7 @@ var (
 		// valid range is 0 to 6.", "Incorrect Queue ID. Enter a valid queue ID from 0 to 6.", "SSH could not be
 		// enabled. Make sure RSA and DSA keys are present on switch."
 		Error:     regexp.MustCompile(`^\s*(%\s|Command not found|Incorrect input|Incorrect Queue ID|Invalid input|Value is out of range|SSH could not be|Error[:!]|ERROR:|Couldn't )`),
+		Known:     netgearKnown,
 		PagingOff: "terminal length 0",
 		Configure: "configure",
 		Volatile:  regexp.MustCompile(`^!(System Up Time|Current System Time)`),
@@ -138,14 +141,19 @@ type Switch struct {
 	buf    string
 }
 
-// CommandError is a command the switch refused, with the lines that said so.
+// CommandError is a command the switch refused, with the lines that said so. Unknown: it answered something
+// this package doesn't know, so whether it took the command can't be told.
 type CommandError struct {
 	Command string
 	Lines   []string
 	Output  string
+	Unknown bool
 }
 
 func (e *CommandError) Error() string {
+	if e.Unknown {
+		return fmt.Sprintf("%q: can't tell whether the switch took it; it answered: %s", e.Command, strings.Join(e.Lines, " / "))
+	}
 	return fmt.Sprintf("%q refused: %s", e.Command, strings.Join(e.Lines, " / "))
 }
 
@@ -514,12 +522,12 @@ func lastLine(s string) string {
 // A line the switch marks as an error makes it a *CommandError. A Y/N question is answered no and is an
 // error too: use RunConfirmed for a command that is meant to ask.
 func (s *Switch) Run(command string) (string, error) {
-	return s.run(command, false)
+	return s.run(command, false, false)
 }
 
 // RunConfirmed is Run, answering yes to any Y/N question the command asks.
 func (s *Switch) RunConfirmed(command string) (string, error) {
-	return s.run(command, true)
+	return s.run(command, true, false)
 }
 
 // commandQuiet is how long a command's output must stay quiet after a prompt that isn't plainly the
@@ -536,7 +544,9 @@ func showsConfig(command string) bool {
 	return (len(f[1]) >= 2 && strings.HasPrefix("running-config", f[1])) || (len(f[1]) >= 4 && strings.HasPrefix("startup-config", f[1]))
 }
 
-func (s *Switch) run(command string, yes bool) (string, error) {
+// run is Run and RunConfirmed (yes). judge: a reply that is neither a refusal nor known to be harmless is a
+// *CommandError with Unknown set (a show command's output is never judged).
+func (s *Switch) run(command string, yes, judge bool) (string, error) {
 	f := s.Family
 	// Anything the switch printed on its own since the last command (a console message) is not this
 	// command's output.
@@ -548,6 +558,7 @@ func (s *Switch) run(command string, yes bool) (string, error) {
 	var out strings.Builder
 	var asked string
 	answered := false
+	judgeFrom, typed := 0, "" // what came before a question's answer was the question
 	// A configuration's output holds the banner and its prompt-like lines, and the hostname line (show
 	// running-config, show startup-config, however abbreviated), so its end must also go quiet; any other
 	// command's prompt counts at once when it starts with the session's name. A question waits for its
@@ -576,6 +587,7 @@ func (s *Switch) run(command string, yes bool) (string, error) {
 				asked = lastLine(text)
 				answer = f.No
 			}
+			judgeFrom, typed = out.Len(), answer
 			if f.KeyAnswer {
 				io.WriteString(s.in, answer)
 			} else {
@@ -609,6 +621,11 @@ func (s *Switch) run(command string, yes bool) (string, error) {
 	}
 	if len(bad) > 0 {
 		return text, &CommandError{Command: command, Lines: bad, Output: text}
+	}
+	if judge && !isShow(command) {
+		if unknown := s.unknownLines(command, s.output(out.String()[judgeFrom:], command), typed); len(unknown) > 0 {
+			return text, &CommandError{Command: command, Lines: unknown, Output: text, Unknown: true}
+		}
 	}
 	return text, nil
 }
@@ -662,7 +679,7 @@ func (s *Switch) output(text, command string) string {
 }
 
 // Configure runs commands in configure mode, in order, and stops at the first one the switch refuses
-// (returning its *CommandError). It always leaves configuration mode. each, if not nil, is called after
+// or answers with something unknown (returning its *CommandError). It always leaves configuration mode. each, if not nil, is called after
 // every command with its output. A Y/N question is answered no, which counts as refused.
 func (s *Switch) Configure(commands []string, each func(command, output string)) error {
 	return s.ConfigureConfirmed(commands, nil, each)
@@ -687,7 +704,7 @@ func (s *Switch) ConfigureConfirmed(commands, confirm []string, each func(comman
 		if strings.TrimSpace(c) == "" {
 			continue
 		}
-		out, err := s.run(c, yes[strings.TrimSpace(c)])
+		out, err := s.run(c, yes[strings.TrimSpace(c)], true)
 		if each != nil {
 			each(c, out)
 		}
@@ -723,7 +740,7 @@ func (s *Switch) RunningConfig() (string, error) {
 // Save copies the running configuration to the startup configuration, so it survives a restart.
 func (s *Switch) Save() error {
 	s.Timeout = max(s.Timeout, 90*time.Second) // Netgear: "This operation may take a few minutes."
-	_, err := s.RunConfirmed("write memory")
+	_, err := s.run("write memory", true, true)
 	return err
 }
 

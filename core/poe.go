@@ -401,7 +401,7 @@ func Do(t Target, port string, a Action, login Login, db netdiagram.DeviceDB, ou
 				err = s.Configure(b, nil)
 			}
 			if err != nil {
-				actionErr = fmt.Errorf("%s %s: turned off, but turning it back on failed, so the port is left OFF: %w", t.Host, port, err)
+				actionErr = fmt.Errorf("%s %s: turned off, but turning it back on failed, so the port may be left OFF: %w", t.Host, port, err)
 				break
 			}
 		}

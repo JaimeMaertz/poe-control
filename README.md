@@ -35,7 +35,7 @@ The exe isn't code-signed, so Windows SmartScreen may warn on first run: choose 
 1. **Scan.** The subnets default to this PC's adapters' subnets; add others by hand. The switches found are listed, ticked when a login is saved for them.
 2. **Set login…** saves a switch's login in Windows Credential Manager, under the same name net-diagram uses (`net-diagram:<switch MAC>`). A switch logged into in either tool works in both, and the password is never written to a file.
 3. **Read switches** reads the ticked ones: the device list, the diagram, and a card per switch.
-4. **Restart / Off / On** on a row. Before changing anything, the app checks that the switch at that address is still the one it read (by its MAC), and refuses if not.
+4. **Restart / Off / On** on a row. Before changing anything, the app checks that the switch at that address is still the one it read (by its MAC), and refuses if not. It stops, and says what the switch answered, on any reply it doesn't recognize.
 5. **Save to startup** on a switch's card writes the switch's whole running configuration to startup. That keeps your PoE changes through a restart of the switch, along with any other change made on it since its last save. The confirm says so.
 
 **"Power back" is the switch's view:** the port draws power and the device's MAC is seen on it again. The device itself may still be booting.

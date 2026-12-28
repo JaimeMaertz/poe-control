@@ -82,6 +82,8 @@ func (f *fakeSG250) serve(c net.Conn) {
 			mode = "(config)"
 		case strings.HasPrefix(cmd, "hostname ") && mode == "(config)":
 			host = strings.TrimPrefix(cmd, "hostname ")
+		case cmd == "power inline auto" && mode == "(config)":
+			say("Port gi4 has no power budget left.\r\n") // a refusal in words no pattern has
 		case cmd == "exit" && mode == "(config)":
 			mode = ""
 		case cmd == "exit" && mode == "":
